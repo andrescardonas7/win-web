@@ -1,6 +1,7 @@
 "use client";
 
 import { FaCheckCircle, FaAward, FaUsers, FaLightbulb } from "react-icons/fa";
+import { COMPANY_INFO, COMPANY_STATS, COMPANY_VALUES } from "@/lib/constants";
 
 const features = [
   {
@@ -28,12 +29,10 @@ export default function About() {
           {/* Left Column - Content */}
           <div>
             <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6 text-gray-900">
-              Sobre Wintronic
+              Sobre {COMPANY_INFO.name}
             </h2>
             <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-              Somos una empresa colombiana especializada en el diseño y fabricación de productos 3D personalizados.
-              Nos apasiona transformar ideas en realidad, creando medallas, trofeos y diseños únicos que celebran
-              logros y momentos especiales.
+              {COMPANY_INFO.fullDescription}
             </p>
             <p className="text-lg text-gray-600 mb-8 leading-relaxed">
               Con tecnología de última generación y un equipo de diseñadores altamente capacitados, garantizamos
@@ -59,7 +58,7 @@ export default function About() {
             <div className="bg-white rounded-2xl p-6 shadow-lg">
               <h3 className="text-2xl font-bold mb-4 text-gray-900">Nuestros Valores</h3>
               <ul className="space-y-3">
-                {["Calidad Premium", "Atención Personalizada", "Entregas Puntuales", "Innovación Continua"].map((value, index) => (
+                {COMPANY_VALUES.map((value, index) => (
                   <li key={index} className="flex items-center gap-3 text-gray-700">
                     <FaCheckCircle className="text-green-500 flex-shrink-0" />
                     <span>{value}</span>
@@ -82,12 +81,12 @@ export default function About() {
 
             {/* Floating Stats */}
             <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl p-6 shadow-xl">
-              <div className="text-4xl font-bold text-primary-600 mb-2">5+</div>
+              <div className="text-4xl font-bold text-primary-600 mb-2">{COMPANY_STATS.yearsExperience}</div>
               <div className="text-gray-600">Años de Experiencia</div>
             </div>
 
             <div className="absolute -top-6 -right-6 bg-white rounded-2xl p-6 shadow-xl">
-              <div className="text-4xl font-bold text-secondary-600 mb-2">500+</div>
+              <div className="text-4xl font-bold text-secondary-600 mb-2">{COMPANY_STATS.satisfiedClients}</div>
               <div className="text-gray-600">Clientes Satisfechos</div>
             </div>
           </div>

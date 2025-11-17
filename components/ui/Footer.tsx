@@ -1,36 +1,18 @@
 import Link from "next/link";
 import { FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FOOTER_LINKS, SOCIAL_LINKS, COMPANY_INFO } from "@/lib/constants";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const footerLinks = {
-    empresa: [
-      { label: "Sobre Nosotros", href: "#nosotros" },
-      { label: "Servicios", href: "#servicios" },
-      { label: "Portafolio", href: "#portafolio" },
-      { label: "Contacto", href: "#contacto" },
-    ],
-    servicios: [
-      { label: "Medallas Personalizadas", href: "#servicios" },
-      { label: "Trofeos a Medida", href: "#servicios" },
-      { label: "Modelado 3D", href: "#servicios" },
-      { label: "Impresión 3D", href: "#servicios" },
-    ],
-    legal: [
-      { label: "Política de Privacidad", href: "#" },
-      { label: "Términos y Condiciones", href: "#" },
-      { label: "Política de Cookies", href: "#" },
-    ],
+  // Mapeo de nombres de iconos a componentes
+  const iconMap = {
+    FaFacebook,
+    FaInstagram,
+    FaTwitter,
+    FaLinkedin,
+    FaWhatsapp,
   };
-
-  const socialLinks = [
-    { icon: FaFacebook, href: "#", label: "Facebook" },
-    { icon: FaInstagram, href: "#", label: "Instagram" },
-    { icon: FaTwitter, href: "#", label: "Twitter" },
-    { icon: FaLinkedin, href: "#", label: "LinkedIn" },
-    { icon: FaWhatsapp, href: "https://wa.me/573000000000", label: "WhatsApp" },
-  ];
 
   return (
     <footer className="bg-gray-900 text-white">
@@ -38,25 +20,27 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Brand Column */}
           <div>
-            <h3 className="text-2xl font-bold font-heading mb-4">Wintronic</h3>
+            <h3 className="text-2xl font-bold font-heading mb-4">{COMPANY_INFO.name}</h3>
             <p className="text-gray-400 mb-6">
-              Transformando ideas en diseños 3D únicos. Especialistas en medallas,
-              trofeos y diseños personalizados en Colombia.
+              {COMPANY_INFO.description}
             </p>
             {/* Social Links */}
             <div className="flex gap-4">
-              {socialLinks.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-gray-800 hover:bg-primary-600 flex items-center justify-center transition-colors"
-                  aria-label={social.label}
-                >
-                  <social.icon className="text-lg" />
-                </a>
-              ))}
+              {SOCIAL_LINKS.map((social, index) => {
+                const IconComponent = iconMap[social.icon as keyof typeof iconMap];
+                return (
+                  <a
+                    key={index}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-gray-800 hover:bg-primary-600 flex items-center justify-center transition-colors"
+                    aria-label={social.name}
+                  >
+                    <IconComponent className="text-lg" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -64,7 +48,7 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-bold mb-4">Empresa</h4>
             <ul className="space-y-2">
-              {footerLinks.empresa.map((link, index) => (
+              {FOOTER_LINKS.empresa.map((link, index) => (
                 <li key={index}>
                   <Link
                     href={link.href}
@@ -81,7 +65,7 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-bold mb-4">Servicios</h4>
             <ul className="space-y-2">
-              {footerLinks.servicios.map((link, index) => (
+              {FOOTER_LINKS.servicios.map((link, index) => (
                 <li key={index}>
                   <Link
                     href={link.href}
@@ -120,10 +104,10 @@ export default function Footer() {
         <div className="border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400 text-sm text-center md:text-left">
-              © {currentYear} Wintronic. Todos los derechos reservados.
+              © {currentYear} {COMPANY_INFO.name}. Todos los derechos reservados.
             </p>
             <div className="flex flex-wrap justify-center gap-6">
-              {footerLinks.legal.map((link, index) => (
+              {FOOTER_LINKS.legal.map((link, index) => (
                 <Link
                   key={index}
                   href={link.href}

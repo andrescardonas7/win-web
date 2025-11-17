@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { FaArrowDown } from "react-icons/fa";
+import { COMPANY_STATS } from "@/lib/constants";
+import Button from "@/components/ui/Button";
 
 export default function Hero() {
   return (
@@ -39,32 +40,26 @@ export default function Hero() {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link
-              href="#contacto"
-              className="bg-white text-primary-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl"
-            >
+            <Button href="#contacto" variant="primary" size="lg" className="bg-white text-primary-600 hover:bg-gray-100 shadow-xl">
               Solicitar Cotización
-            </Link>
-            <Link
-              href="#portafolio"
-              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-primary-600 transition-all transform hover:scale-105"
-            >
+            </Button>
+            <Button href="#portafolio" variant="outline" size="lg">
               Ver Portafolio
-            </Link>
+            </Button>
           </div>
 
           {/* Estadísticas */}
           <div className="grid grid-cols-3 gap-8 mt-16 max-w-2xl mx-auto">
             <div>
-              <div className="text-4xl font-bold mb-2">500+</div>
+              <div className="text-4xl font-bold mb-2">{COMPANY_STATS.projectsCompleted}</div>
               <div className="text-gray-200">Proyectos Completados</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">100%</div>
+              <div className="text-4xl font-bold mb-2">{COMPANY_STATS.customization}</div>
               <div className="text-gray-200">Personalizado</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">24/7</div>
+              <div className="text-4xl font-bold mb-2">{COMPANY_STATS.support}</div>
               <div className="text-gray-200">Atención</div>
             </div>
           </div>

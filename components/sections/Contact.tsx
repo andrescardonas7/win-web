@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
+import { CONTACT_INFO, BUSINESS_HOURS } from "@/lib/constants";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { InfoCard } from "@/components/ui/Card";
+import Button from "@/components/ui/Button";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -29,25 +33,25 @@ export default function Contact() {
     {
       icon: FaPhone,
       title: "Teléfono",
-      content: "+57 300 000 0000",
-      link: "tel:+573000000000",
+      content: CONTACT_INFO.phone.number,
+      link: CONTACT_INFO.phone.link,
     },
     {
       icon: FaWhatsapp,
       title: "WhatsApp",
-      content: "+57 300 000 0000",
-      link: "https://wa.me/573000000000",
+      content: CONTACT_INFO.whatsapp.number,
+      link: CONTACT_INFO.whatsapp.link,
     },
     {
       icon: FaEnvelope,
       title: "Email",
-      content: "info@wintronic.com",
-      link: "mailto:info@wintronic.com",
+      content: CONTACT_INFO.email.address,
+      link: CONTACT_INFO.email.link,
     },
     {
       icon: FaMapMarkerAlt,
       title: "Ubicación",
-      content: "Colombia",
+      content: CONTACT_INFO.location.city,
       link: "#",
     },
   ];
@@ -56,14 +60,10 @@ export default function Contact() {
     <section id="contacto" className="py-20 bg-white">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4 text-gray-900">
-            Contáctanos
-          </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            ¿Tienes un proyecto en mente? Hablemos y hagámoslo realidad
-          </p>
-        </div>
+        <SectionHeader
+          title="Contáctanos"
+          subtitle="¿Tienes un proyecto en mente? Hablemos y hagámoslo realidad"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Info */}
@@ -76,19 +76,13 @@ export default function Contact() {
 
             <div className="space-y-6">
               {contactInfo.map((item, index) => (
-                <a
+                <InfoCard
                   key={index}
-                  href={item.link}
-                  className="flex items-start gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors group"
-                >
-                  <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary-100 flex items-center justify-center group-hover:bg-primary-600 transition-colors">
-                    <item.icon className="text-primary-600 group-hover:text-white text-xl transition-colors" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">{item.title}</h4>
-                    <p className="text-gray-600">{item.content}</p>
-                  </div>
-                </a>
+                  icon={item.icon}
+                  title={item.title}
+                  content={item.content}
+                  link={item.link}
+                />
               ))}
             </div>
 
@@ -97,16 +91,16 @@ export default function Contact() {
               <h4 className="font-bold text-gray-900 mb-4">Horario de Atención</h4>
               <ul className="space-y-2 text-gray-700">
                 <li className="flex justify-between">
-                  <span>Lunes - Viernes:</span>
-                  <span className="font-semibold">8:00 AM - 6:00 PM</span>
+                  <span>{BUSINESS_HOURS.weekdays.label}:</span>
+                  <span className="font-semibold">{BUSINESS_HOURS.weekdays.hours}</span>
                 </li>
                 <li className="flex justify-between">
-                  <span>Sábados:</span>
-                  <span className="font-semibold">9:00 AM - 1:00 PM</span>
+                  <span>{BUSINESS_HOURS.saturday.label}:</span>
+                  <span className="font-semibold">{BUSINESS_HOURS.saturday.hours}</span>
                 </li>
                 <li className="flex justify-between">
-                  <span>Domingos:</span>
-                  <span className="font-semibold">Cerrado</span>
+                  <span>{BUSINESS_HOURS.sunday.label}:</span>
+                  <span className="font-semibold">{BUSINESS_HOURS.sunday.hours}</span>
                 </li>
               </ul>
             </div>
@@ -179,12 +173,14 @@ export default function Contact() {
                 />
               </div>
 
-              <button
+              <Button
                 type="submit"
-                className="w-full bg-primary-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-primary-700 transition-colors shadow-lg hover:shadow-xl"
+                variant="primary"
+                size="lg"
+                fullWidth
               >
                 Enviar Mensaje
-              </button>
+              </Button>
             </form>
           </div>
         </div>
