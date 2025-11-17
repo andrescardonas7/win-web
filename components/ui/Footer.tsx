@@ -41,12 +41,11 @@ export default function Footer() {
           <div>
             <Link href="/" className="inline-block mb-4 hover:opacity-90 transition-opacity">
               <Image
-                src="/logo.jpg"
+                src="/logo.svg"
                 alt="WIN-TRONIC Logo"
                 width={180}
                 height={60}
-                className="h-14 w-auto object-contain brightness-110"
-                quality={95}
+                className="h-14 w-auto object-contain"
               />
             </Link>
             <p className="text-accent-light mb-6">

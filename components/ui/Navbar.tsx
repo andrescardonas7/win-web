@@ -42,17 +42,16 @@ export default function Navbar() {
               isScrolled ? "h-10 w-auto" : "h-12 w-auto"
             }`}>
               <Image
-                src="/logo.jpg"
+                src="/logo.svg"
                 alt="WIN-TRONIC Logo"
                 width={180}
                 height={60}
                 className={`transition-all duration-300 object-contain drop-shadow-lg ${
                   isScrolled
-                    ? "h-10 w-auto brightness-95 contrast-105"
-                    : "h-12 w-auto brightness-110 contrast-100"
+                    ? "h-10 w-auto"
+                    : "h-12 w-auto"
                 }`}
                 priority
-                quality={95}
               />
             </div>
           </Link>

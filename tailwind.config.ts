@@ -36,6 +36,7 @@ const config: Config = {
         },
         accent: {
           light: '#c4e3f8',
+          medium: '#a8d5ea',
           cyan: '#5fa8d3',
           blue: '#3b6ea5',
           purple: '#7b3fa5',
