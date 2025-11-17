@@ -57,10 +57,10 @@ export default function Contact() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4 text-gray-900">
+          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4 text-primary-800">
             Contáctanos
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-secondary-600 max-w-2xl mx-auto">
             ¿Tienes un proyecto en mente? Hablemos y hagámoslo realidad
           </p>
         </div>
@@ -93,9 +93,9 @@ export default function Contact() {
             </div>
 
             {/* Working Hours */}
-            <div className="mt-8 p-6 bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl">
-              <h4 className="font-bold text-gray-900 mb-4">Horario de Atención</h4>
-              <ul className="space-y-2 text-gray-700">
+            <div className="mt-8 p-6 bg-gradient-to-br from-accent-light to-accent-medium/30 rounded-2xl border border-primary-100">
+              <h4 className="font-bold text-primary-800 mb-4">Horario de Atención</h4>
+              <ul className="space-y-2 text-secondary-700">
                 <li className="flex justify-between">
                   <span>Lunes - Viernes:</span>
                   <span className="font-semibold">8:00 AM - 6:00 PM</span>
@@ -113,8 +113,8 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-gray-50 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold mb-6 text-gray-900">Envíanos un Mensaje</h3>
+          <div className="bg-gradient-to-br from-accent-light/30 to-white rounded-2xl p-8 border border-primary-100">
+            <h3 className="text-2xl font-bold mb-6 text-primary-800">Envíanos un Mensaje</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
@@ -127,7 +127,7 @@ export default function Contact() {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition"
+                  className="w-full px-4 py-3 rounded-lg border border-primary-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition bg-white"
                   placeholder="Tu nombre"
                 />
               </div>
@@ -143,7 +143,7 @@ export default function Contact() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition"
+                  className="w-full px-4 py-3 rounded-lg border border-primary-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition bg-white"
                   placeholder="tu@email.com"
                 />
               </div>
@@ -158,7 +158,7 @@ export default function Contact() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition"
+                  className="w-full px-4 py-3 rounded-lg border border-primary-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition bg-white"
                   placeholder="+57 300 000 0000"
                 />
               </div>
@@ -174,14 +174,14 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   rows={5}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition resize-none"
+                  className="w-full px-4 py-3 rounded-lg border border-primary-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition resize-none bg-white"
                   placeholder="Cuéntanos sobre tu proyecto..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-primary-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-primary-700 transition-colors shadow-lg hover:shadow-xl"
+                className="w-full bg-primary-800 text-white px-8 py-4 rounded-lg font-semibold hover:bg-primary-900 transition-colors shadow-lg hover:shadow-xl"
               >
                 Enviar Mensaje
               </button>
