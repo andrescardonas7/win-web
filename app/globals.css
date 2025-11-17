@@ -3,10 +3,16 @@
 @tailwind utilities;
 
 :root {
-  /* TODO: Actualizar con los colores de Wintronic */
-  --foreground-rgb: 0, 0, 0;
+  /* Colores de marca Wintronic - basados en el logo */
+  --foreground-rgb: 30, 58, 109;
   --background-start-rgb: 255, 255, 255;
   --background-end-rgb: 255, 255, 255;
+  --primary-800: 30, 58, 109;
+  --primary-700: 45, 84, 137;
+  --secondary-700: 107, 44, 145;
+  --accent-light: 196, 227, 248;
+  --accent-cyan: 95, 168, 211;
+  --accent-purple: 123, 63, 165;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -48,10 +54,10 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #3b6ea5;
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #1e3a6d;
 }

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { FaBars, FaTimes } from "react-icons/fa";
 
 export default function Navbar() {
@@ -36,11 +37,23 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="text-2xl font-bold font-heading">
-              <span className={`${isScrolled ? "text-primary-600" : "text-white"}`}>
-                Wintronic
-              </span>
+          <Link href="/" className="flex items-center space-x-3 group">
+            <div className={`relative transition-all duration-300 ${
+              isScrolled ? "h-10 w-auto" : "h-12 w-auto"
+            }`}>
+              <Image
+                src="/logo.jpg"
+                alt="WIN-TRONIC Logo"
+                width={180}
+                height={60}
+                className={`transition-all duration-300 object-contain drop-shadow-lg ${
+                  isScrolled
+                    ? "h-10 w-auto brightness-95 contrast-105"
+                    : "h-12 w-auto brightness-110 contrast-100"
+                }`}
+                priority
+                quality={95}
+              />
             </div>
           </Link>
 

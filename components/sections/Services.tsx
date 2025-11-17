@@ -4,40 +4,28 @@ import { FaTrophy, FaMedal, FaCube, FaPrint, FaPalette, FaRocket } from "react-i
 
 const services = [
   {
-    icon: FaMedal,
-    title: "Medallas Personalizadas",
-    description: "Diseñamos medallas únicas para eventos deportivos, académicos y corporativos con acabados de alta calidad.",
-    color: "from-yellow-400 to-yellow-600",
-  },
-  {
     icon: FaTrophy,
-    title: "Trofeos a Medida",
-    description: "Trofeos personalizados que destacan logros especiales. Diseños únicos que reflejan la importancia del momento.",
-    color: "from-blue-400 to-blue-600",
+    title: "Trofeos Personalizados",
+    description: "Trofeos únicos y personalizados que destacan logros especiales. Diseños exclusivos para cada ocasión.",
+    color: "from-primary-500 to-primary-700",
   },
   {
     icon: FaCube,
-    title: "Modelado 3D",
-    description: "Creamos modelos 3D detallados para cualquier proyecto. Desde prototipos hasta piezas decorativas.",
-    color: "from-purple-400 to-purple-600",
-  },
-  {
-    icon: FaPrint,
-    title: "Impresión 3D",
-    description: "Materializamos tus diseños con tecnología de impresión 3D de última generación y materiales premium.",
-    color: "from-green-400 to-green-600",
+    title: "Llaveros Únicos",
+    description: "Llaveros 3D personalizados con diseños creativos. Perfectos para regalos corporativos o personales.",
+    color: "from-secondary-400 to-secondary-600",
   },
   {
     icon: FaPalette,
-    title: "Diseño Personalizado",
-    description: "Trabajamos contigo para crear diseños únicos que representen perfectamente tu visión y marca.",
-    color: "from-pink-400 to-pink-600",
+    title: "Decoración para el Hogar",
+    description: "Piezas decorativas únicas para tu hogar. Desde esculturas hasta elementos funcionales con estilo.",
+    color: "from-accent-medium to-accent-dark",
   },
   {
     icon: FaRocket,
-    title: "Entrega Rápida",
-    description: "Procesos optimizados para entregas rápidas sin comprometer la calidad. Envíos a todo Colombia.",
-    color: "from-orange-400 to-orange-600",
+    title: "Accesorios Funcionales",
+    description: "Accesorios prácticos y personalizados. Combinamos funcionalidad con diseño innovador en 3D.",
+    color: "from-primary-600 to-secondary-600",
   },
 ];
 
@@ -47,16 +35,16 @@ export default function Services() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4 text-gray-900">
-            Nuestros Servicios
+          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4 text-primary-800">
+            LO QUE PODEMOS CREAR PARA TI
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Ofrecemos soluciones completas en diseño 3D personalizado para satisfacer todas tus necesidades
+          <p className="text-xl text-secondary-600 max-w-2xl mx-auto">
+            Soluciones completas en diseño 3D personalizado para satisfacer todas tus necesidades
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service, index) => (
             <div
               key={index}

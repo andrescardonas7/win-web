@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 
 export default function Footer() {
@@ -12,10 +13,10 @@ export default function Footer() {
       { label: "Contacto", href: "#contacto" },
     ],
     servicios: [
-      { label: "Medallas Personalizadas", href: "#servicios" },
-      { label: "Trofeos a Medida", href: "#servicios" },
-      { label: "Modelado 3D", href: "#servicios" },
-      { label: "Impresión 3D", href: "#servicios" },
+      { label: "Trofeos Personalizados", href: "#servicios" },
+      { label: "Llaveros Únicos", href: "#servicios" },
+      { label: "Decoración para el Hogar", href: "#servicios" },
+      { label: "Accesorios Funcionales", href: "#servicios" },
     ],
     legal: [
       { label: "Política de Privacidad", href: "#" },
@@ -33,15 +34,24 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-primary-900 text-white">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Brand Column */}
           <div>
-            <h3 className="text-2xl font-bold font-heading mb-4">Wintronic</h3>
-            <p className="text-gray-400 mb-6">
-              Transformando ideas en diseños 3D únicos. Especialistas en medallas,
-              trofeos y diseños personalizados en Colombia.
+            <Link href="/" className="inline-block mb-4 hover:opacity-90 transition-opacity">
+              <Image
+                src="/logo.jpg"
+                alt="WIN-TRONIC Logo"
+                width={180}
+                height={60}
+                className="h-14 w-auto object-contain brightness-110"
+                quality={95}
+              />
+            </Link>
+            <p className="text-accent-light mb-6">
+              Creamos lo que imaginas, lo imprimimos en 3D. Especialistas en trofeos,
+              llaveros, decoración y accesorios personalizados en Colombia.
             </p>
             {/* Social Links */}
             <div className="flex gap-4">
@@ -51,7 +61,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-gray-800 hover:bg-primary-600 flex items-center justify-center transition-colors"
+                  className="w-10 h-10 rounded-full bg-primary-800 hover:bg-primary-600 flex items-center justify-center transition-colors"
                   aria-label={social.label}
                 >
                   <social.icon className="text-lg" />
@@ -68,7 +78,7 @@ export default function Footer() {
                 <li key={index}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-accent-light hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -85,7 +95,7 @@ export default function Footer() {
                 <li key={index}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-accent-light hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -97,18 +107,18 @@ export default function Footer() {
           {/* Newsletter/Contact */}
           <div>
             <h4 className="text-lg font-bold mb-4">Mantente Informado</h4>
-            <p className="text-gray-400 mb-4 text-sm">
+            <p className="text-accent-light mb-4 text-sm">
               Suscríbete para recibir novedades y ofertas especiales
             </p>
             <form className="space-y-2">
               <input
                 type="email"
                 placeholder="Tu email"
-                className="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none transition text-white placeholder-gray-500"
+                className="w-full px-4 py-2 rounded-lg bg-primary-800 border border-primary-700 focus:border-accent-light focus:ring-2 focus:ring-accent-light/20 outline-none transition text-white placeholder-accent-light/50"
               />
               <button
                 type="submit"
-                className="w-full bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
+                className="w-full bg-primary-600 hover:bg-primary-500 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
               >
                 Suscribirse
               </button>
@@ -117,9 +127,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-800 pt-8">
+        <div className="border-t border-primary-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-400 text-sm text-center md:text-left">
+            <p className="text-accent-light text-sm text-center md:text-left">
               © {currentYear} Wintronic. Todos los derechos reservados.
             </p>
             <div className="flex flex-wrap justify-center gap-6">
@@ -127,7 +137,7 @@ export default function Footer() {
                 <Link
                   key={index}
                   href={link.href}
-                  className="text-gray-400 hover:text-white text-sm transition-colors"
+                  className="text-accent-light hover:text-white text-sm transition-colors"
                 >
                   {link.label}
                 </Link>
